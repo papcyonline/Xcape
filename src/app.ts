@@ -13,7 +13,7 @@ import leadRoutes from './routes/leads';
 import analyticsRoutes from './routes/analytics';
 import emailRoutes from './routes/email';
 import tagsRoutes from './routes/tags';
-import exportRoutes from './routes/export';
+// import exportRoutes from './routes/export'; // COMMENTED OUT
 import paymentRoutes from './routes/payments'; 
 
 // Import middleware
@@ -42,8 +42,8 @@ app.use('/api/leads', authenticateUser, leadRoutes);
 app.use('/api/analytics', authenticateUser, analyticsRoutes);
 app.use('/api/email', authenticateUser, emailRoutes);
 app.use('/api/tags', authenticateUser, tagsRoutes);
-app.use('/api/export', authenticateUser, exportRoutes);
-app.use('/api/payments', paymentRoutes); // ADD THIS - Note: auth middleware is inside the payment routes
+// app.use('/api/export', authenticateUser, exportRoutes); // COMMENTED OUT
+app.use('/api/payments', paymentRoutes);
 
 // Basic API info
 app.get('/api', (req, res) => {
@@ -56,7 +56,7 @@ app.get('/api', (req, res) => {
             leads: '/api/leads',
             analytics: '/api/analytics',
             email: '/api/email',
-            payments: '/api/payments' // ADD THIS
+            payments: '/api/payments'
         }
     });
 });

@@ -365,16 +365,23 @@ router.get('/', async (req, res) => {
         if (score_max) {
             query = query.lte('lead_score', Number(score_max));
         }
-
-        // Apply tag filter if specified
+// Apply tag filter if specified
         if (tags) {
             const tagIds = Array.isArray(tags) ? tags : [tags];
-            query = query.in('id', 
-                supabase
-                    .from('lead_tags')
-                    .select('lead_id')
-                    .in('tag_id', tagIds)
-            );
+            
+            // Get lead IDs that have these tags
+            const { data: taggedLeads } = await supabase
+                .from('lead_tags')
+                .select('lead_id')
+                .in('tag_id', tagIds);
+            
+            if (taggedLeads && taggedLeads.length > 0) {
+                const leadIds = taggedLeads.map((tl: any) => tl.lead_id);
+                query = query.in('id', leadIds);
+            } else {
+                // No leads found with these tags, return empty result
+                query = query.eq('id', 'no-results');
+            }
         }
 
         const { data: leads, error } = await query
