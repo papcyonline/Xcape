@@ -1,0 +1,289 @@
+# 🚀 Lead Generation SaaS Frontend Development - Complete Project Brief
+
+## 📋 Project Overview
+Build a modern, responsive frontend for a **multi-tenant lead generation SaaS platform** using **Next.js 14, TypeScript, Tailwind CSS, and Shadcn/ui**. The platform helps businesses find and manage leads through AI-powered generation and comprehensive CRM features.
+
+## 🏗️ Complete Backend API (Already Built)
+**Base URL:** `http://localhost:9876`
+
+### 🔐 Authentication Endpoints
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login  
+- `POST /api/auth/logout` - User logout
+
+### 👤 User Management
+- `GET /api/users/profile` - Get user profile
+- `PUT /api/users/profile` - Update profile
+- `GET /api/users/stats` - User statistics
+
+### 🎯 Lead Generation & Management
+- `POST /api/leads/generate` - Generate leads with AI (audience, keywords, location, niche)
+- `GET /api/leads/status/:id` - Check generation status
+- `GET /api/leads` - Get all leads with advanced filtering (search, status, tags, score, industry)
+- `GET /api/leads/:id` - Get single lead
+- `PUT /api/leads/:id` - Update lead
+- `DELETE /api/leads/:id` - Delete lead
+
+### 📊 Analytics Dashboard
+- `GET /api/analytics/overview` - Key metrics (total leads, conversion rate, quota usage)
+- `GET /api/analytics/status-distribution` - Lead status breakdown
+- `GET /api/analytics/source-breakdown` - Source performance
+- `GET /api/analytics/industry-breakdown` - Industry analysis
+- `GET /api/analytics/daily-stats` - Daily trends
+- `GET /api/analytics/geographic-distribution` - Location data
+- `GET /api/analytics/score-distribution` - Lead quality metrics
+
+### 📧 Email Campaigns
+- `GET /api/email/templates` - Get templates
+- `POST /api/email/templates` - Create template
+- `GET /api/email/campaigns` - Get campaigns  
+- `POST /api/email/campaigns` - Create campaign
+- `POST /api/email/campaigns/:id/send` - Send campaign
+- `POST /api/email/send-single` - Send single email
+
+### 🏷️ Tags & Organization
+- `GET /api/tags` - Get all tags
+- `POST /api/tags` - Create tag
+- `PUT /api/tags/:id` - Update tag
+- `DELETE /api/tags/:id` - Delete tag
+- `POST /api/tags/:tagId/leads/:leadId` - Tag lead
+- `POST /api/tags/bulk-tag` - Bulk tag operations
+
+### 📤📥 Export/Import
+- `POST /api/export/export` - Export leads (CSV/Excel/JSON)
+- `GET /api/export/template/:format` - Download import template
+- `POST /api/export/import` - Import leads with field mapping
+- `POST /api/export/preview` - Preview import data
+
+### 💳 Subscription Management
+- `GET /api/subscriptions/plans` - Available plans
+- `GET /api/subscriptions/current` - Current subscription
+- `POST /api/subscriptions/change-plan` - Upgrade/downgrade
+- `GET /api/subscriptions/usage` - Usage statistics
+
+## 🎨 Frontend Requirements
+
+### 📱 Core Pages/Features
+
+#### 1. **Authentication Pages**
+- **Login Page** - Email/password with "Remember me"
+- **Register Page** - Email, password, full name, company
+- **Password Reset** - Email-based reset flow
+
+#### 2. **Dashboard Overview**
+- **Key Metrics Cards** - Total leads, conversion rate, quota usage, this month's leads
+- **Quick Actions** - Generate leads button, import leads, create campaign
+- **Recent Activity Feed** - Latest lead updates, campaigns sent
+- **Usage Progress Bars** - Quota consumption visualization
+- **Charts** - Lead generation trends, status distribution
+
+#### 3. **Lead Generation Bot Interface**
+- **Interactive Form** with steps:
+  - Step 1: Audience description (textarea)
+  - Step 2: Categories selection (multi-select chips)
+  - Step 3: Keywords input (tag input)
+  - Step 4: Niche specification (input)
+  - Step 5: Location targeting (input with suggestions)
+  - Step 6: Count selection (slider 1-100)
+- **Real-time Preview** - Show what will be generated
+- **Progress Indicator** - Show generation status with loading states
+- **Results Display** - Generated leads with enrichment data
+
+#### 4. **Lead Management Table**
+- **Advanced DataTable** with:
+  - Search bar (name, company, email)
+  - Filter dropdowns (status, industry, source, tags, score range)
+  - Column sorting (date, score, status)
+  - Bulk selection with actions (tag, delete, export)
+  - Pagination
+- **Lead Cards View** - Alternative grid layout
+- **Quick Actions** - Email, call, update status, add notes
+- **Lead Details Modal** - Full lead information with edit capability
+
+#### 5. **Analytics Dashboard**
+- **Overview Cards** - KPIs with trend indicators
+- **Interactive Charts**:
+  - Line chart: Daily lead generation trends
+  - Pie chart: Lead status distribution  
+  - Bar chart: Industry breakdown
+  - Map: Geographic distribution
+  - Donut chart: Source performance
+- **Date Range Picker** - Filter analytics by period
+- **Export Analytics** - Download reports
+
+#### 6. **Email Campaign System**
+- **Template Library** - Pre-built and custom templates
+- **Template Editor** - WYSIWYG editor with variables ({{name}}, {{company}})
+- **Campaign Builder**:
+  - Select template
+  - Choose leads (with filters)
+  - Schedule sending
+  - Preview personalization
+- **Campaign Dashboard** - Active campaigns, sent status, performance metrics
+- **Email Analytics** - Open rates, click rates, responses
+
+#### 7. **Tags & Organization**
+- **Tag Management** - Create, edit, delete tags with color coding
+- **Bulk Tagging** - Select multiple leads and apply tags
+- **Tag-based Filtering** - Filter leads by tags
+- **Tag Analytics** - Leads count per tag
+
+#### 8. **Import/Export Center**
+- **Export Builder**:
+  - Select format (CSV, Excel, JSON)
+  - Choose fields to include
+  - Apply filters
+  - Download file
+- **Import Wizard**:
+  - Step 1: Upload file (drag & drop)
+  - Step 2: Preview data
+  - Step 3: Map fields (drag & drop interface)
+  - Step 4: Validation & import
+- **Import History** - Previous imports with success/failure stats
+
+#### 9. **Settings & Profile**
+- **User Profile** - Edit personal information
+- **Subscription Management** - Current plan, usage, upgrade options
+- **Email Configuration** - SMTP settings for campaigns
+- **Preferences** - Notifications, default filters, display options
+- **API Keys** - Manage integrations
+
+### 🎯 UI/UX Design Requirements
+
+#### **Design System**
+- **Modern, Clean Aesthetic** - Professional SaaS look
+- **Dark/Light Mode** - Toggle between themes
+- **Responsive Design** - Mobile-first approach
+- **Color Scheme**:
+  - Primary: Blue (#3B82F6)
+  - Success: Green (#10B981)
+  - Warning: Yellow (#F59E0B)
+  - Error: Red (#EF4444)
+  - Gray scale for text/backgrounds
+
+#### **Component Library**
+Use **Shadcn/ui** components:
+- Button, Card, Dialog, Dropdown, Form, Input, Select
+- Table, Tabs, Toast, Progress, Badge, Avatar
+- Chart components (Recharts integration)
+- Command palette for quick actions
+
+#### **Navigation**
+- **Sidebar Navigation** - Collapsible with icons
+- **Top Header** - User menu, notifications, search
+- **Breadcrumbs** - Show current page path
+- **Quick Actions** - Global search, create lead, generate leads
+
+#### **Loading & Error States**
+- **Skeleton Loading** - For tables and cards
+- **Progress Indicators** - For lead generation
+- **Error Boundaries** - Graceful error handling
+- **Empty States** - When no data exists
+
+### 🔧 Technical Implementation
+
+#### **Technology Stack**
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Shadcn/ui
+- **State Management**: Zustand or React Query
+- **Charts**: Recharts
+- **Forms**: React Hook Form + Zod validation
+- **HTTP Client**: Axios
+- **Authentication**: JWT tokens in httpOnly cookies
+
+#### **Project Structure**
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── (auth)/            # Auth pages
+│   ├── (dashboard)/       # Protected dashboard pages
+│   └── layout.tsx         # Root layout
+├── components/            # Reusable components
+│   ├── ui/               # Shadcn/ui components
+│   ├── charts/           # Chart components
+│   ├── forms/            # Form components
+│   └── layout/           # Layout components
+├── lib/                  # Utilities
+│   ├── api.ts           # API client
+│   ├── auth.ts          # Auth helpers
+│   ├── utils.ts         # Common utilities
+│   └── validations.ts   # Zod schemas
+├── hooks/               # Custom hooks
+├── stores/              # State management
+└── types/               # TypeScript types
+```
+
+#### **Key Features to Implement**
+
+1. **Real-time Updates** - WebSocket for lead generation progress
+2. **Offline Support** - Cache data for offline viewing
+3. **Keyboard Shortcuts** - Power user features
+4. **Data Persistence** - Save filters, table states
+5. **Performance** - Virtual scrolling for large tables
+6. **Accessibility** - WCAG compliance
+7. **SEO Optimization** - Meta tags, structured data
+
+### 📊 Data Models (Frontend Types)
+
+```typescript
+interface User {
+  id: string;
+  email: string;
+  full_name: string;
+  company_name?: string;
+  subscription_plan: string;
+  leads_quota: number;
+  leads_used: number;
+}
+
+interface Lead {
+  id: string;
+  name: string;
+  company_name?: string;
+  email?: string;
+  phone?: string;
+  website?: string;
+  city?: string;
+  industry?: string;
+  pain_points: string[];
+  lead_score: number;
+  source: string;
+  contact_status: string;
+  tags?: Tag[];
+  created_at: string;
+}
+
+interface Tag {
+  id: string;
+  name: string;
+  color: string;
+  lead_count: number;
+}
+```
+
+### 🚀 Getting Started Instructions
+
+1. **Setup Project**: `npx create-next-app@latest lead-gen-frontend --typescript --tailwind --eslint --app`
+2. **Install Dependencies**: `npm install axios react-hook-form @hookform/resolvers zod recharts`
+3. **Add Shadcn/ui**: `npx shadcn-ui@latest init`
+4. **Configure API**: Set base URL to `http://localhost:9876`
+5. **Build Authentication**: Start with login/register pages
+6. **Create Dashboard**: Overview page with metrics cards
+7. **Implement Lead Table**: With filtering and bulk actions
+8. **Add Charts**: Analytics dashboard with Recharts
+9. **Build Lead Generation**: Interactive bot interface
+
+### 🎯 Success Criteria
+
+- ✅ Responsive design works on all devices
+- ✅ Fast loading times (<3 seconds)
+- ✅ Intuitive user experience
+- ✅ Real-time data updates
+- ✅ Comprehensive lead management
+- ✅ Professional, modern appearance
+- ✅ Accessibility compliance
+- ✅ Error handling and validation
+
+**This is a complete, production-ready lead generation SaaS platform. Build it step by step, starting with authentication and dashboard overview, then expanding to lead management and advanced features.**
