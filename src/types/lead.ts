@@ -412,3 +412,7 @@ export interface LeadScoringResult {
         company_data: number;
         business_intelligence: number;
         source_quality: number;
+        geographic_factors: number;
+    };
+    updated_at: string;
+}
